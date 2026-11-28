@@ -1,0 +1,16 @@
+3D-модели на сайте MALUS. Все — с Sketchfab, лицензия CC BY 4.0
+(https://creativecommons.org/licenses/by/4.0/), взяты из открытого архива Objaverse и открытых репозиториев GitHub
+(автор и лицензия записаны внутри самих файлов).
+Изменения: упрощена сетка, удалены лишние данные, пережаты текстуры; на сайте перекрашиваются корпуса,
+у часов заменено изображение на экране.
+
+iphone.glb   "iPhone 17 Pro Max" - MajdyModels (MG990)
+             https://sketchfab.com/3d-models/iphone-17-pro-max-87fc1df741384124a8ce0226d2b2058d
+macbook.glb  "macbook pro M3 16 inch 2024" - jackbaeten
+             https://sketchfab.com/3d-models/macbook-pro-m3-16-inch-2024-8e34fc2b303144f78490007d91ff57c4
+ipad.glb     "Ipad Pro 12.9 (2020)" - cgnoobmaster
+             https://sketchfab.com/3d-models/f0f7674522124f3bbc2d0f898963457e
+watch.glb    "Apple Watch Series 7 - Free Watch-Face SDC" - Lambo_SC04
+             https://sketchfab.com/3d-models/cf15ecbf159f42a28df5e56bdfa666bb
+pods.glb     "Airpod MAX" - lyf890428
+             https://sketchfab.com/3d-models/c8e1ae5e992844fc82bcf9be3038c7cf

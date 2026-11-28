@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MALUS — магазин техники Apple</title>
+<meta name="description" content="MALUS — концепт магазина техники Apple: 3D-витрина, облёт iPhone с подписями к деталям, trade-in и доставка за два часа.">
+<meta name="theme-color" content="#050507">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23050507'/%3E%3Cpath d='M16 5c5 5 8 9 8 13a8 8 0 0 1-16 0c0-4 3-8 8-13z' fill='%23ff8a4c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@400;600;700&display=swap" rel="stylesheet">
+<script type="importmap">
+{ "imports": {
+  "three": "./vendor/three/three.module.min.js",
+  "three/addons/": "./vendor/three/addons/"
+} }
+</script>
+<link rel="modulepreload" href="vendor/three/three.module.min.js">
+<link rel="modulepreload" href="vendor/three/addons/loaders/GLTFLoader.js">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="pre" id="pre" aria-hidden="true">
+  <svg class="pip" viewBox="0 0 32 32"><path d="M16 4c5.5 5.4 9 9.8 9 14.2a9 9 0 0 1-18 0C7 13.8 10.500 9.400 16 4z"/></svg>
+  <div class="pre-n"><span id="preN">0</span><i>%</i></div>
+</div>
+
+<div class="bg" aria-hidden="true"></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<div class="labels" id="labels" aria-hidden="true">
+  <div class="lb up"><i></i><div><b>Ceramic Shield 2</b><span>Втрое устойчивее к царапинам</span></div></div>
+  <div class="lb down"><i></i><div><b>Super Retina XDR</b><span>6,9″, 120 Гц, до 3000 нит</span></div></div>
+  <div class="lb up"><i></i><div><b>Алюминиевый корпус</b><span>Цельный, с испарительной камерой внутри</span></div></div>
+  <div class="lb up"><i></i><div><b>Камеры Fusion</b><span>Три по 48 Мп, зум до 8×</span></div></div>
+  <div class="lb down"><i></i><div><b>Окно MagSafe</b><span>Ceramic Shield и беспроводная зарядка</span></div></div>
+</div>
+
+<header class="nav" id="nav">
+  <div class="prog" aria-hidden="true"><i id="prog"></i></div>
+  <a class="logo" href="#top" aria-label="MALUS">
+    <svg viewBox="0 0 32 32"><path d="M16 4c5.5 5.4 9 9.8 9 14.2a9 9 0 0 1-18 0C7 13.8 10.5 9.4 16 4z"/></svg>
+    <span>MALUS</span>
+  </a>
+  <nav class="links">
+    <a href="#anatomy">Анатомия</a>
+    <a href="#showcase">Витрина</a>
+    <a href="#service">Сервис</a>
+    <a href="#visit">Шоурум</a>
+  </nav>
+  <button class="cart" id="cart" type="button" aria-label="Корзина">
+    <svg viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+    <b id="cartN">0</b>
+  </button>
+</header>
+
+<main id="top">
+
+  <!-- 0 · первый экран -->
+  <section class="hero" data-stage="0">
+    <div class="z hero-in">
+      <p class="eyebrow rv"><i class="dot"></i>Магазин техники Apple · Москва</p>
+      <h1 class="h1">
+        <span class="ln"><span>Первый</span></span>
+        <span class="ln"><span class="grad">сорт.</span></span>
+      </h1>
+      <p class="lead rv">MALUS — латинское имя яблони. Мы отбираем технику так же придирчиво, как садовник урожай: только новые устройства, гарантия на год и доставка за два часа.</p>
+      <div class="cta rv">
+        <a class="btn" href="#showcase"><span>Открыть витрину</span><i class="ic"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+        <a class="btn ghost-btn" href="#anatomy"><span>Рассмотреть iPhone</span></a>
+      </div>
+    </div>
+    <ul class="z stats">
+      <li class="rv"><b>2 часа</b><span>доставка по городу</span></li>
+      <li class="rv"><b>365 дней</b><span>гарантия магазина</span></li>
+      <li class="rv"><b>0 ₽</b><span>перенос данных</span></li>
+    </ul>
+    <div class="z scroll-hint" aria-hidden="true"><i></i>Листайте</div>
+  </section>
+
+  <!-- 1 · разбор -->
+  <section class="anat" id="anatomy" data-stage="1">
+    <div class="anat-pin">
+      <div class="z anat-head">
+        <p class="eyebrow"><i class="dot"></i>Анатомия</p>
+        <h2 class="h2">Рассмотрите<br>со всех<br>сторон.</h2>
+        <p class="note">Листайте — iPhone 17 Pro Max повернётся лицом, гранью и спиной. В шоуруме так же можно покрутить любое устройство.</p>
+      </div>
+      <ol class="z steps" id="steps">
+        <li><i>01</i><div><b>Стекло</b><small>Ceramic Shield 2 с антибликовым покрытием: меньше отражений и царапин.</small></div></li>
+        <li><i>02</i><div><b>Дисплей</b><small>Яркость до 3000 нит и частота от 1 до 120 Гц — плавно и экономно.</small></div></li>
+        <li><i>03</i><div><b>Рама</b><small>Цельный алюминий лучше отводит тепло и легче титана.</small></div></li>
+        <li><i>04</i><div><b>Камеры</b><small>Три сенсора по 48 Мп: основной, сверхширик и телеобъектив.</small></div></li>
+        <li><i>05</i><div><b>Корпус</b><small>Стеклянное окно под MagSafe: зарядка и аксессуары встают сами.</small></div></li>
+      </ol>
+      <div class="z anat-bar" aria-hidden="true"><i id="anatBar"></i></div>
+    </div>
+  </section>
+
+  <!-- 2 · витрина -->
+  <section class="show" id="showcase" data-stage="2">
+    <div class="show-pin">
+      <div class="ghost" id="ghost" aria-hidden="true"><span>iPhone</span></div>
+      <div class="z tabs" id="tabs" role="tablist"></div>
+      <div class="z stage" id="stage"><span class="drag-hint"><svg viewBox="0 0 24 24"><path d="M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg>Потяните, чтобы повернуть</span></div>
+      <div class="z info" id="info">
+        <p class="kick"><b id="pIdx">01</b><i></i><span>05</span></p>
+        <h3 class="h3" id="pName">iPhone Pro</h3>
+        <p class="tag" id="pTag"></p>
+        <ul class="specs" id="specs"></ul>
+        <div class="sw-row"><div class="sw" id="sw"></div><span class="fin" id="fin"></span></div>
+      </div>
+      <div class="z buy">
+        <div class="vars" id="vars"></div>
+        <p class="price"><small>от</small><b id="price">0</b><small>₽</small></p>
+        <button class="btn" id="add" type="button"><span>В корзину</span><i class="ic"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></i></button>
+        <div class="arrows">
+          <button type="button" id="prev" aria-label="Предыдущее"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+          <button type="button" id="next" aria-label="Следующее"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · сервис -->
+  <section class="serv" id="service" data-stage="3">
+    <div class="z marq" aria-hidden="true"><div><span>iPhone</span><i></i><span>MacBook</span><i></i><span>iPad</span><i></i><span>Apple Watch</span><i></i><span>AirPods</span><i></i><span>Trade‑in</span><i></i><span>Доставка за 2 часа</span><i></i><span>Гарантия 365 дней</span><i></i><span>iPhone</span><i></i><span>MacBook</span><i></i><span>iPad</span><i></i><span>Apple Watch</span><i></i><span>AirPods</span><i></i><span>Trade‑in</span><i></i><span>Доставка за 2 часа</span><i></i><span>Гарантия 365 дней</span><i></i></div></div>
+    <div class="z serv-in">
+      <div class="serv-head">
+        <p class="eyebrow rv"><i class="dot"></i>Сервис</p>
+        <h2 class="h2 rv">Не только<br>коробка.</h2>
+      </div>
+      <div class="grid">
+        <article class="card trade rv">
+          <span class="num">01</span>
+          <h4>Trade‑in</h4>
+          <p>Сдайте старый iPhone — зачтём его стоимость сразу, на кассе или курьеру.</p>
+          <div class="chips" id="chips"></div>
+          <div class="est">
+            <span>Зачтём до</span>
+            <b id="est">0 ₽</b>
+          </div>
+          <div class="meter"><i id="meter"></i></div>
+        </article>
+        <article class="card rv">
+          <span class="num">02</span>
+          <svg class="gly" viewBox="0 0 48 48"><circle cx="24" cy="24" r="17"/><path d="M24 13v11l7 5"/></svg>
+          <h4>Два часа</h4>
+          <p>Курьер привезёт заказ по Москве в день покупки — и подождёт, пока вы проверите устройство.</p>
+        </article>
+        <article class="card rv">
+          <span class="num">03</span>
+          <svg class="gly" viewBox="0 0 48 48"><rect x="6" y="10" width="14" height="28" rx="4"/><rect x="28" y="10" width="14" height="28" rx="4"/><path d="M20 24h8M25 21l3 3-3 3"/></svg>
+          <h4>Перенос данных</h4>
+          <p>Фото, чаты и пароли переедут на новое устройство бесплатно, пока вы пьёте кофе.</p>
+        </article>
+        <article class="card rv">
+          <span class="num">04</span>
+          <svg class="gly" viewBox="0 0 48 48"><path d="M24 6l15 6v11c0 9-6 15-15 19-9-4-15-10-15-19V12l15-6z"/><path d="M17 24l5 5 9-10"/></svg>
+          <h4>Гарантия 365 дней</h4>
+          <p>Если что‑то пойдёт не так — заменим устройство, а не отправим ждать ремонт.</p>
+        </article>
+        <article class="card rv">
+          <span class="num">05</span>
+          <svg class="gly" viewBox="0 0 48 48"><rect x="6" y="12" width="36" height="24" rx="5"/><path d="M6 20h36M13 29h9"/></svg>
+          <h4>Рассрочка 0 %</h4>
+          <p>До 12 месяцев без переплаты. Решение за две минуты, без визита в банк.</p>
+        </article>
+      </div>
+      <div class="how">
+        <h3 class="h3 rv">Три шага<br>до новой техники</h3>
+        <ol class="how-list">
+          <li class="rv"><i>01</i><b>Выберите на витрине</b><span>Цвет, память и аксессуары — всё видно сразу, без десяти вкладок.</span></li>
+          <li class="rv"><i>02</i><b>Подтвердим за 5 минут</b><span>Менеджер проверит наличие и предложит время доставки или самовывоза.</span></li>
+          <li class="rv"><i>03</i><b>Привезём за 2 часа</b><span>Проверите устройство при курьере, оплатите картой или в рассрочку.</span></li>
+        </ol>
+      </div>
+
+      <div class="revs">
+        <article class="rev rv"><div class="stars" aria-label="5 из 5">★★★★★</div><p>Заказала iPhone в обед — в три часа курьер уже был у офиса. Перенесли всё со старого телефона, пока я подписывала документы.</p><footer><i>АК</i><b>Анна К.</b><span>iPhone 17 Pro Max</span></footer></article>
+        <article class="rev rv"><div class="stars" aria-label="5 из 5">★★★★★</div><p>Сдал старый MacBook в trade‑in, доплатил разницу. Оценили честно, без «а вот тут царапина» в последний момент.</p><footer><i>ДМ</i><b>Дмитрий М.</b><span>MacBook Pro</span></footer></article>
+        <article class="rev rv"><div class="stars" aria-label="5 из 5">★★★★★</div><p>Наушники оказались с браком — заменили на новые в тот же день, без экспертиз и ожидания. Вот это называю гарантией.</p><footer><i>ЛС</i><b>Лиля С.</b><span>AirPods Max</span></footer></article>
+      </div>
+
+      <div class="faq">
+        <h3 class="h3 rv">Частые<br>вопросы</h3>
+        <div class="faq-list">
+          <details class="rv" open><summary>Техника новая и официальная?<i></i></summary><p>Да. Только новые устройства в заводской плёнке. Серийный номер можно проверить на сайте производителя до оплаты.</p></details>
+          <details class="rv"><summary>Что, если устройство не подойдёт?<i></i></summary><p>Вернём деньги в течение 14 дней, если сохранён товарный вид и комплект. Курьер заберёт сам.</p></details>
+          <details class="rv"><summary>Как работает trade‑in?<i></i></summary><p>Называете модель и состояние — получаете предварительную оценку. Точную сумму фиксируем при осмотре и сразу вычитаем из цены.</p></details>
+          <details class="rv"><summary>Можно ли оплатить частями?<i></i></summary><p>Рассрочка без переплаты до 12 месяцев. Решение приходит за пару минут, первый взнос не нужен.</p></details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · шоурум -->
+  <section class="fin-sec" id="visit" data-stage="4">
+    <div class="ghost big" aria-hidden="true"><span>MALUS</span></div>
+    <div class="z fin-in">
+      <p class="eyebrow rv"><i class="dot"></i>Шоурум</p>
+      <h2 class="h2 rv">Заберите<br>сегодня.</h2>
+      <p class="lead rv">Большая Садовая, 5 · ежедневно с&nbsp;10:00 до&nbsp;22:00. Приходите потрогать — на витрине всё включено.</p>
+      <div class="cta rv">
+        <button class="btn" id="order" type="button"><span>Оформить заказ</span><i class="ic"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></button>
+        <a class="btn ghost-btn" href="#top"><span>Наверх</span></a>
+      </div>
+    </div>
+    <footer class="z foot">
+      <div class="foot-top">
+        <div class="foot-brand">
+          <a class="logo" href="#top"><svg viewBox="0 0 32 32"><path d="M16 4c5.5 5.4 9 9.8 9 14.2a9 9 0 0 1-18 0C7 13.8 10.5 9.4 16 4z"/></svg><span>MALUS</span></a>
+          <p>Магазин техники Apple. Отбираем придирчиво, привозим быстро.</p>
+        </div>
+        <nav><b>Каталог</b><a href="#showcase">iPhone</a><a href="#showcase">MacBook</a><a href="#showcase">iPad</a><a href="#showcase">Watch и AirPods</a></nav>
+        <nav><b>Сервис</b><a href="#service">Trade‑in</a><a href="#service">Доставка</a><a href="#service">Гарантия</a><a href="#service">Рассрочка</a></nav>
+        <nav><b>Шоурум</b><span>Большая Садовая, 5</span><span>Ежедневно 10:00–22:00</span><span>+7 (495) 000‑00‑00</span><span>hello@malus.example</span></nav>
+      </div>
+      <div class="foot-bot">
+      <span>© 2026 MALUS</span>
+      <span>MALUS — вымышленный магазин, концепт для портфолио. Не связан с Apple Inc. Apple, iPhone, iPad, MacBook, Apple Watch и AirPods — товарные знаки Apple Inc. 3D-модели: MajdyModels, jackbaeten, cgnoobmaster, Lambo_SC04, lyf890428 (Sketchfab, CC BY 4.0) — <a href="models/CREDITS.txt">подробнее</a>.</span>
+      </div>
+    </footer>
+  </section>
+</main>
+
+<aside class="drawer empty" id="drawer" aria-label="Корзина">
+  <div class="drawer-bg" data-close></div>
+  <div class="drawer-in">
+    <header><h3>Корзина</h3><button type="button" data-close aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+    <p class="bag-empty">Пока пусто. Выберите устройство на витрине — оно появится здесь.</p>
+    <ul class="bag" id="bagList"></ul>
+    <footer>
+      <div class="bag-row"><span>Доставка за 2 часа</span><b>0 ₽</b></div>
+      <div class="bag-row total"><span>Итого</span><b id="bagSum">0 ₽</b></div>
+      <button class="btn" id="checkout" type="button"><span>Оформить заказ</span><i class="ic"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></button>
+    </footer>
+  </div>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
