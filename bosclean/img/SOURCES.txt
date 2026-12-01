@@ -1,0 +1,24 @@
+Фото-заглушки: Unsplash (Unsplash License, бесплатно для коммерческого использования).
+hero.webp  https://unsplash.com/photos/1758273238415-01ec03d9ef27
+gloves.webp  https://unsplash.com/photos/1740657254989-42fe9c3b8cce
+desk.webp  https://unsplash.com/photos/1627905646269-7f034dcc5738
+home.webp  https://unsplash.com/photos/1758272422155-d898efd14f81
+biz.webp  https://unsplash.com/photos/1781637590564-01c65dbf2039
+spec.webp  https://unsplash.com/photos/1742483359033-13315b247c74
+retail.webp  https://unsplash.com/photos/1786051376076-9ff627bcdcba
+big.webp  https://unsplash.com/photos/1771530789155-b1f03fbf82b5
+ba-kitchen.webp  https://unsplash.com/photos/1556912173-3bb406ef7e77
+ba-bath.webp  https://unsplash.com/photos/1584622650111-993a426fbf0a
+ba-office.webp  https://unsplash.com/photos/1497366754035-f200968a6e72
+g-warehouse.webp  https://unsplash.com/photos/1644079446600-219068676743
+g-factory.webp  https://unsplash.com/photos/1647427060118-4911c9821b82
+g-lobby.webp  https://unsplash.com/photos/1758448500688-3ababa93fd67
+g-office.webp  https://unsplash.com/photos/1497366811353-6870744d04b2
+g-plant.webp  https://unsplash.com/photos/1764185800646-f75f7e16e465
+g-build.webp  https://unsplash.com/photos/1772209415876-76ea6cbc2f0c
+g-clinic.webp  https://unsplash.com/photos/1669101602108-fa5ba89507ee
+window.webp  https://unsplash.com/photos/1581578731548-c64695cc6952
+wipe.webp  https://unsplash.com/photos/1585421514284-efb74c2b69ba
+stairs.webp  https://unsplash.com/photos/1646980241033-cd7abda2ee88
+sofa.webp  https://unsplash.com/photos/1686178827149-6d55c72d81df
+scale.webp  https://unsplash.com/photos/1771531072574-af6ed6b954c0

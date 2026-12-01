@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>БОСклининг — уборка квартир, офисов и складов</title>
+<meta name="description" content="БОСклининг: уборка квартир и домов, коммерческий клининг, уборка после ремонта и строительства, крупные объекты — заводы и склады. Расчёт стоимости онлайн.">
+<meta name="theme-color" content="#0b2350">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='13' fill='%230b2350'/%3E%3Cpath d='M24 9l3.2 9.3L37 21.5l-9.8 3.2L24 34l-3.2-9.3L11 21.5l9.8-3.2z' fill='%23d9b46a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="vendor/lenis.css">
+<link rel="stylesheet" href="css/fx.css">
+<link rel="preload" href="img/hero.webp" as="image">
+</head>
+<body>
+<div class="curtain" aria-hidden="true">
+  <div class="blinds"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="curtain-logo"><span class="logo-mark"><svg><use href="#i-sparkle"/></svg></span><span class="curtain-word"><b>БОС</b>клининг</span></div>
+</div>
+<div class="cursor" aria-hidden="true"><span></span></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-team" viewBox="0 0 24 24"><circle cx="9" cy="7.5" r="3.2"/><circle cx="17" cy="8.5" r="2.5"/><path d="M3 20c0-3.6 2.7-6 6-6s6 2.4 6 6M15.5 14.2c2.9-.4 5.5 1.6 5.5 5"/></symbol>
+    <symbol id="i-spray" viewBox="0 0 24 24"><path d="M9 9h6v11a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 20z"/><path d="M10 9V6h4v3M10 6l-1-2.5h5M9 13h6M9 16.5h6"/><path d="M4 4.5h.01M4 8h.01M2.5 6.2h.01M6 6.2h.01" stroke-width="2.4"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.6-3.3 8.3-8 9.5C7.3 20.3 4 16.6 4 12V6z"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11L12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/></symbol>
+    <symbol id="i-building" viewBox="0 0 24 24"><path d="M4 21V5l8-2v18M12 8h8v13"/><path d="M7 8h2M7 12h2M7 16h2M15 12h2M15 16h2M2 21h20"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5.5 9.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7.5 15h9"/></symbol>
+    <symbol id="i-factory" viewBox="0 0 24 24"><path d="M3 21V11l5 3v-3l5 3v-3l5 3V4h3v17z"/><path d="M7 18h2M12 18h2M17 18h1"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3.5h3.5l2 5-2.5 1.5a11 11 0 0 0 6 6l1.5-2.5 5 2V19a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-1.5z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-tg" viewBox="0 0 24 24"><path d="M21 4L3 11l6 2.2M21 4l-3 16-6.5-5.2M21 4L9 13.2v5.3l2.5-3.8"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path d="M4 20l1.3-4A8.5 8.5 0 1 1 8.4 19z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 .8a5 5 0 0 1-2.6-2.6l.8-1-1-2z"/></symbol>
+    <symbol id="i-max" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="6"/><path d="M8 16V9l4 4 4-4v7"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 2.5l2.2 6.6 6.8 2.4-6.8 2.4L12 20.5l-2.2-6.6L3 11.5l6.8-2.4z"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="9.5" r="1.8"/><path d="M21 16l-5-5-9 9"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2.5 6h11v10h-11zM13.5 9.5h4l3 3.5V16h-7"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></symbol>
+  </defs>
+</svg>
+
+<div class="progress" aria-hidden="true"><i></i></div>
+
+<header class="top" id="top">
+  <div class="wrap top-in">
+    <a class="logo" href="#hero" aria-label="БОСклининг — на главную">
+      <span class="logo-mark"><svg><use href="#i-sparkle"/></svg></span>
+      <span class="logo-txt"><b>БОС</b>клининг</span>
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="#services">Услуги</a>
+      <a href="#business">Бизнесу</a>
+      <a href="#why">Почему мы</a>
+      <a href="#calc">Цены</a>
+      <a href="#faq">Вопросы</a>
+      <a href="#contact">Контакты</a>
+    </nav>
+    <a class="top-phone" href="tel:+79000000000"><svg><use href="#i-phone"/></svg><span>+7 (900) 000-00-00</span></a>
+    <a class="btn btn-gold btn-sm top-cta" href="#calc">Рассчитать</a>
+    <button class="burger" aria-label="Меню" aria-expanded="false"><i></i><i></i></button>
+  </div>
+</header>
+
+<div class="drawer" aria-hidden="true">
+  <nav>
+    <a href="#services">Услуги</a>
+    <a href="#business">Крупные объекты</a>
+    <a href="#why">Почему мы</a>
+    <a href="#calc">Расчёт стоимости</a>
+    <a href="#faq">Вопросы</a>
+    <a href="#contact">Контакты</a>
+  </nav>
+  <a class="btn btn-gold" href="tel:+79000000000"><svg><use href="#i-phone"/></svg>Позвонить</a>
+</div>
+
+<main>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="hero">
+  <div class="hero-bg" aria-hidden="true">
+    <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+    <div class="bubbles"></div>
+  </div>
+  <div class="wrap hero-in">
+    <div class="hero-text">
+      <span class="eyebrow reveal"><i></i>Клининговая компания</span>
+      <h1 class="h1">
+        <span class="line"><span>Чистота,</span></span>
+        <span class="line"><span>которую <em class="shine">видно</em></span></span>
+        <span class="line"><span>с первого взгляда</span></span>
+      </h1>
+      <p class="lead reveal">Уборка квартир, домов и офисов — и крупные объекты: склады, производства, бизнес-центры. Приезжаем со своими средствами и техникой, работаем по договору.</p>
+      <div class="hero-cta reveal">
+        <a class="btn btn-gold btn-lg magnet" href="#calc"><span>Рассчитать стоимость</span><span class="ic"><svg><use href="#i-arrow"/></svg></span></a>
+        <a class="btn btn-ghost btn-lg" href="#contact" data-service="Консультация">Заказать звонок</a>
+      </div>
+      <ul class="chips reveal">
+        <li><svg><use href="#i-doc"/></svg>Работаем по договору</li>
+        <li><svg><use href="#i-spray"/></svg>Свои средства и техника</li>
+        <li><svg><use href="#i-shield"/></svg>Проверка результата</li>
+      </ul>
+    </div>
+
+    <div class="hero-card reveal">
+      <div class="glass" id="glass">
+        <div class="glass-scene" aria-hidden="true">
+          <img src="img/hero.webp" alt="" fetchpriority="high">
+          <span class="sp s1"></span><span class="sp s2"></span><span class="sp s3"></span>
+        </div>
+        <canvas class="fog" aria-hidden="true"></canvas>
+        <div class="glass-hint"><span class="hand"></span>Проведите по стеклу</div>
+        <div class="glass-done"><svg><use href="#i-check"/></svg>Вот так мы и работаем</div>
+      </div>
+      <div class="float-card fc1"><b data-count="1200" data-suffix="+">0</b><span>уборок<br>выполнено</span></div>
+      <div class="float-card fc2"><span class="stars">★★★★★</span><span>оценка клиентов</span></div>
+      <figure class="chip-photo cp1" data-depth="26"><img src="img/gloves.webp" alt=""></figure>
+      <figure class="chip-photo cp2" data-depth="-18"><img src="img/desk.webp" alt=""></figure>
+    </div>
+  </div>
+  <a class="scroll-cue" href="#services" aria-label="Листать вниз"><i></i></a>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="mq-track">
+    <span>Регулярная уборка</span><b>✦</b><span>Генеральная уборка</span><b>✦</b><span>После ремонта</span><b>✦</b><span>Офисы</span><b>✦</b><span>Склады</span><b>✦</b><span>Рестораны и кафе</span><b>✦</b><span>Производства</span><b>✦</b><span>После пожара</span><b>✦</b><span>Глубокая очистка кухни</span><b>✦</b>
+  </div>
+</div>
+
+<!-- ============ SCALE ============ -->
+<section class="zoom" aria-label="Масштаб работ">
+  <div class="zoom-pin">
+    <div class="zoom-frame"><img src="img/scale.webp" alt="Чистый пол большого склада" loading="lazy" decoding="async"></div>
+    <div class="zoom-shade"></div>
+    <div class="zoom-text">
+      <span class="kicker kicker-light scramble">Масштаб</span>
+      <h2 class="zoom-title"><span>От однокомнатной квартиры</span><span>до склада и завода</span></h2>
+      <p>Одна команда, единый стандарт качества — на объекте любого размера.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section class="sec services" id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker reveal">01 — Услуги</span>
+      <h2 class="h2 reveal">Что мы убираем</h2>
+      <p class="sub reveal">Выберите направление и нажмите на услугу — заявка откроется уже с ней.</p>
+    </div>
+
+    <div class="tabs reveal" role="tablist">
+      <button class="tab on" role="tab" aria-selected="true" data-tab="home"><svg><use href="#i-home"/></svg>Квартиры и дома</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="biz"><svg><use href="#i-building"/></svg>Коммерческий клининг</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="spec"><svg><use href="#i-flask"/></svg>Специализированная</button>
+      <span class="tab-ink" aria-hidden="true"></span>
+    </div>
+
+    <div class="panels">
+      <div class="panel on" data-panel="home" role="tabpanel">
+        <div class="panel-ph mask"><img src="img/home.webp" alt="Уборка квартиры" loading="lazy" decoding="async"></div>
+        <div class="svc-grid">
+          <button class="svc" data-service="Регулярная уборка"><span class="svc-n">01</span><b>Регулярная уборка</b><span>Раз в неделю или по графику — дом всегда в порядке.</span><i class="svc-go"><svg><use href="#i-arrow"/></svg></i></button>
+          <button class="svc" data-service="Генеральная уборка"><span class="svc-n">02</span><b>Генеральная уборка</b><span>Все поверхности, труднодоступные места, техника.</span><i class="svc-go"><svg><use href="#i-arrow"/></svg></i></button>
+          <button class="svc" data-service="Поддерживающая уборка"><span class="svc-n">03</span><b>Поддерживающая уборка</b><span>Быстро освежим квартиру между генеральными.</span><i class="svc-go"><svg><use href="#i-arrow"/></svg></i></button>
+          <button class="svc" data-service="Уборка после ремонта"><span class="svc-n">04</span><b>Уборка после ремонта</b><span>Строительная пыль, затирка, следы краски и клея.</span><i class="svc-go"><svg><use href="#i-arrow"/></svg></i></button>
+          <button class="svc" data-service="Уборка перед заселением"><span class="svc-n">05</span><b>Уборка перед заселением</b><span>Въезжайте в чистую квартиру — после прежних жильцов.</span><i class="svc-go"><svg><use href="#i-arrow"/></svg></i></button>
+        </div>
+      </div>
+
+      <div class="panel" data-panel="biz" role="tabpanel">
+        <div class="panel-ph mask"><img src="img/biz.webp" alt="Уборка офиса" loading="lazy" decoding="async"></div>
+        <div class="svc-grid">
+          <button class="svc" data-service="Уборка офиса"><span class="svc-n">01</span><b>Уборка офисов</b><span>Утром до прихода сотрудников или вечером после.</span><i class="svc-go"><svg><use href="#i-arrow"/></svg></i></button>
+          <button class="svc" data-service="Уборка бизнес-центра"><span class="svc-n">02</span><b>Уборка бизнес-центров</b><span>Холлы, лифты, санузлы, общие зоны — по регламенту.</span><i class="svc-go"><svg><use href="#i-arrow"/></svg></i></button>
+          <button class="svc" data-service="Уборка магазина"><span class="svc-n">03</span><b>Уборка магазинов</b><span>Торговый зал, витрины, подсобки — вне часов работы.</span><i class="svc-go"><svg><use href="#i-arrow"/></svg></i></button>
+          <button class="svc" data-service="Уборка ресторана или кафе"><span class="svc-n">04</span><b>Рестораны и кафе</b><span>Кухня, жир, вытяжки, зал — с учётом санитарных норм.</span><i class="svc-go"><svg><use href="#i-arrow"/></svg></i></button>
+          <button class="svc" data-service="Уборка салона красоты"><span class="svc-n">05</span><b>Салоны красоты</b><span>Чистота и дезинфекция рабочих мест и зоны ожидания.</span><i class="svc-go"><svg><use href="#i-arrow"/></svg></i></button>
+          <button class="svc" data-service="Уборка складского помещения"><span class="svc-n">06</span><b>Складские помещения</b><span>Полы, стеллажи, рампы — с поломоечной техникой.</span><i class="svc-go"><svg><use href="#i-arrow"/></svg></i></button>
+        </div>
+      </div>
+
+      <div class="panel" data-panel="spec" role="tabpanel">
+        <div class="panel-ph mask"><img src="img/spec.webp" alt="Специализированная уборка" loading="lazy" decoding="async"></div>
+        <div class="svc-grid">
+          <button class="svc" data-service="Уборка после строительства"><span class="svc-n">01</span><b>После строительства</b><span>Сдаём объект чистым: мусор, пыль, остатки смесей.</span><i class="svc-go"><svg><use href="#i-arrow"/></svg></i></button>
+          <button class="svc" data-service="Уборка после смерти"><span class="svc-n">02</span><b>Уборка после смерти</b><span>Деликатно и конфиденциально, с дезинфекцией и удалением запахов.</span><i class="svc-go"><svg><use href="#i-arrow"/></svg></i></button>
+          <button class="svc" data-service="Уборка после пожара"><span class="svc-n">03</span><b>Уборка после пожара</b><span>Сажа, копоть, запах гари — со стен, потолков и мебели.</span><i class="svc-go"><svg><use href="#i-arrow"/></svg></i></button>
+          <button class="svc" data-service="Уборка после ремонта"><span class="svc-n">04</span><b>Уборка после ремонта</b><span>Отмываем окна, плитку, сантехнику от строительных следов.</span><i class="svc-go"><svg><use href="#i-arrow"/></svg></i></button>
+          <button class="svc" data-service="Уборка после мероприятия"><span class="svc-n">05</span><b>После мероприятий</b><span>Праздник, корпоратив, выставка — утром всё чисто.</span><i class="svc-go"><svg><use href="#i-arrow"/></svg></i></button>
+          <button class="svc" data-service="Глубокая очистка кухни"><span class="svc-n">06</span><b>Глубокая очистка кухни</b><span>Жир на фасадах, плита, духовка, вытяжка, холодильник.</span><i class="svc-go"><svg><use href="#i-arrow"/></svg></i></button>
+          <button class="svc" data-service="Глубокая очистка санузлов"><span class="svc-n">07</span><b>Глубокая очистка санузлов</b><span>Налёт, известь, швы плитки, сантехника до блеска.</span><i class="svc-go"><svg><use href="#i-arrow"/></svg></i></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TWO DIRECTIONS ============ -->
+<section class="sec dirs" id="business">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker reveal">02 — Направления</span>
+      <h2 class="h2 reveal">От квартиры до завода</h2>
+    </div>
+    <div class="dir-grid">
+      <article class="dir dir-retail reveal tilt">
+        <div class="dir-ph mask"><img src="img/retail.webp" alt="Чистая гостиная" loading="lazy" decoding="async" data-parallax></div>
+        <div class="dir-body">
+          <span class="tag">Частным клиентам и малому бизнесу</span>
+          <h3>Квартиры, дома, офисы</h3>
+          <ul class="ticks">
+            <li><svg><use href="#i-check"/></svg>Расчёт стоимости онлайн за минуту</li>
+            <li><svg><use href="#i-check"/></svg>Приезжаем в удобное для вас время</li>
+            <li><svg><use href="#i-check"/></svg>Разовая уборка или регулярный график</li>
+          </ul>
+          <a class="btn btn-blue" href="#calc"><span>Рассчитать уборку</span><span class="ic"><svg><use href="#i-arrow"/></svg></span></a>
+        </div>
+      </article>
+
+      <article class="dir dir-big reveal tilt">
+        <div class="dir-ph mask"><img src="img/big.webp" alt="Склад с вымытым полом" loading="lazy" decoding="async" data-parallax></div>
+        <div class="dir-body">
+          <span class="tag tag-gold">Крупные проекты</span>
+          <h3>Заводы, склады, бизнес-центры</h3>
+          <div class="big-feats">
+            <div><svg><use href="#i-doc"/></svg><span>Смета и договор с юрлицом</span></div>
+            <div><svg><use href="#i-truck"/></svg><span>Поломоечная техника</span></div>
+            <div><svg><use href="#i-moon"/></svg><span>Ночные смены и выходные</span></div>
+            <div><svg><use href="#i-team"/></svg><span>Бригада под объём объекта</span></div>
+          </div>
+          <a class="btn btn-gold" href="#contact" data-service="Крупный объект: коммерческое предложение"><span>Запросить КП</span><span class="ic"><svg><use href="#i-arrow"/></svg></span></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OBJECTS GALLERY ============ -->
+<section class="hgal" id="objects" aria-label="Где мы убираем">
+  <div class="hgal-pin">
+    <div class="wrap hgal-head">
+      <div>
+        <span class="kicker scramble">Объекты</span>
+        <h2 class="h2">Где мы убираем</h2>
+      </div>
+      <div class="hgal-count"><b class="hgal-cur">01</b> / 07</div>
+    </div>
+    <div class="hgal-track">
+        <button class="hcard" data-service="Уборка складского помещения">
+          <span class="hcard-img"><img src="img/g-warehouse.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="hcard-n">01</span>
+          <span class="hcard-t"><b>Склады</b><span>Полы, стеллажи, рампы</span></span>
+          <i class="svc-go"><svg><use href="#i-arrow"/></svg></i>
+        </button>
+        <button class="hcard" data-service="Крупный объект: коммерческое предложение">
+          <span class="hcard-img"><img src="img/g-factory.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="hcard-n">02</span>
+          <span class="hcard-t"><b>Производства</b><span>Цеха и линии — без остановки работы</span></span>
+          <i class="svc-go"><svg><use href="#i-arrow"/></svg></i>
+        </button>
+        <button class="hcard" data-service="Уборка бизнес-центра">
+          <span class="hcard-img"><img src="img/g-lobby.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="hcard-n">03</span>
+          <span class="hcard-t"><b>Бизнес-центры</b><span>Холлы, лифты, общие зоны</span></span>
+          <i class="svc-go"><svg><use href="#i-arrow"/></svg></i>
+        </button>
+        <button class="hcard" data-service="Уборка офиса">
+          <span class="hcard-img"><img src="img/g-office.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="hcard-n">04</span>
+          <span class="hcard-t"><b>Офисы</b><span>До прихода сотрудников</span></span>
+          <i class="svc-go"><svg><use href="#i-arrow"/></svg></i>
+        </button>
+        <button class="hcard" data-service="Уборка после строительства">
+          <span class="hcard-img"><img src="img/g-build.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="hcard-n">05</span>
+          <span class="hcard-t"><b>После строительства</b><span>Сдаём объект чистым</span></span>
+          <i class="svc-go"><svg><use href="#i-arrow"/></svg></i>
+        </button>
+        <button class="hcard" data-service="Крупный объект: коммерческое предложение">
+          <span class="hcard-img"><img src="img/g-plant.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="hcard-n">06</span>
+          <span class="hcard-t"><b>Цеха</b><span>Ночные смены и выходные</span></span>
+          <i class="svc-go"><svg><use href="#i-arrow"/></svg></i>
+        </button>
+        <button class="hcard" data-service="Уборка бизнес-центра">
+          <span class="hcard-img"><img src="img/g-clinic.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="hcard-n">07</span>
+          <span class="hcard-t"><b>Коридоры и холлы</b><span>Ежедневная поддерживающая уборка</span></span>
+          <i class="svc-go"><svg><use href="#i-arrow"/></svg></i>
+        </button>
+    </div>
+    <div class="wrap"><div class="hgal-bar"><i></i></div></div>
+  </div>
+</section>
+
+<!-- ============ BEFORE / AFTER ============ -->
+<section class="sec ba-sec">
+  <div class="wrap ba-in">
+    <div class="ba-text">
+      <span class="kicker reveal">03 — Результат</span>
+      <h2 class="h2 reveal">До и после</h2>
+      <p class="sub reveal">Потяните ползунок, чтобы сравнить.</p>
+      <div class="ba-switch reveal" role="group" aria-label="Пример">
+        <button class="on" data-ba="kitchen">Кухня</button>
+        <button data-ba="bath">Санузел</button>
+        <button data-ba="office">Офис</button>
+      </div>
+    </div>
+    <div class="ba reveal" id="ba" data-kind="kitchen">
+      <div class="ba-layer ba-after"><img src="img/ba-kitchen.webp" alt="После уборки" loading="lazy" decoding="async"><i class="gleam"></i></div>
+      <div class="ba-layer ba-before"><img src="img/ba-kitchen.webp" alt="До уборки" loading="lazy" decoding="async"><i class="grime"></i></div>
+      <span class="ba-tag l">До</span><span class="ba-tag r">После</span>
+      <div class="ba-handle" role="slider" tabindex="0" aria-label="Сравнение до и после" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><i></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MANIFEST ============ -->
+<section class="manifest" aria-label="О подходе">
+  <div class="wrap">
+    <p class="manifest-text">Мы продаём не уборку, а <em>спокойствие за результат.</em> Приезжаем вовремя, работаем аккуратно и проверяем каждую комнату, прежде чем уйти.</p>
+    <div class="manifest-photos">
+      <figure class="mask"><img src="img/window.webp" alt="Мойка окон" loading="lazy" decoding="async" data-parallax></figure>
+      <figure class="mask"><img src="img/wipe.webp" alt="Протирка поверхностей" loading="lazy" decoding="async" data-parallax></figure>
+      <figure class="mask"><img src="img/sofa.webp" alt="Чистка мебели" loading="lazy" decoding="async" data-parallax></figure>
+      <figure class="mask"><img src="img/stairs.webp" alt="Уборка дома" loading="lazy" decoding="async" data-parallax></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY ============ -->
+<section class="sec why" id="why">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker reveal">04 — Преимущества</span>
+      <h2 class="h2 reveal">Почему выбирают нашу компанию</h2>
+    </div>
+    <div class="why-grid">
+      <article class="why-card reveal tilt">
+        <span class="why-ic"><svg><use href="#i-team"/></svg></span>
+        <h3>Опытная команда</h3>
+        <p>Подготовленные специалисты и контроль качества.</p>
+      </article>
+      <article class="why-card reveal tilt">
+        <span class="why-ic"><svg><use href="#i-spray"/></svg></span>
+        <h3>Профессиональные средства</h3>
+        <p>Подбор средств под материалы и тип загрязнения.</p>
+      </article>
+      <article class="why-card reveal tilt">
+        <span class="why-ic"><svg><use href="#i-clock"/></svg></span>
+        <h3>Удобное время</h3>
+        <p>Согласование графика с клиентом.</p>
+      </article>
+      <article class="why-card reveal tilt">
+        <span class="why-ic"><svg><use href="#i-shield"/></svg></span>
+        <h3>Контроль качества</h3>
+        <p>Проверка результата выполненной работы.</p>
+      </article>
+    </div>
+    <div class="stats reveal">
+      <div><b data-count="7" data-suffix="+">0</b><span>лет на рынке</span></div>
+      <div><b data-count="1200" data-suffix="+">0</b><span>выполненных уборок</span></div>
+      <div><b data-count="40" data-suffix="+">0</b><span>постоянных бизнес-клиентов</span></div>
+      <div><b data-count="98" data-suffix="%">0</b><span>клиентов возвращаются</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STEPS ============ -->
+<section class="sec steps-sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker reveal">05 — Как мы работаем</span>
+      <h2 class="h2 reveal">Четыре шага до чистоты</h2>
+    </div>
+    <ol class="stack">
+      <li class="scard sc1" style="--i:0"><i class="scard-dim"></i>
+        <div class="scard-body"><span class="scard-n">01</span><h3>Заявка</h3><p>Оставляете заявку на сайте, в мессенджере или по телефону — отвечаем за 15 минут.</p></div>
+        <figure class="scard-img"><img src="img/sofa.webp" alt="" loading="lazy" decoding="async"></figure></li>
+      <li class="scard sc2" style="--i:1"><i class="scard-dim"></i>
+        <div class="scard-body"><span class="scard-n">02</span><h3>Расчёт</h3><p>Уточняем детали и называем точную стоимость. Для крупных объектов — выезд и смета.</p></div>
+        <figure class="scard-img"><img src="img/big.webp" alt="" loading="lazy" decoding="async"></figure></li>
+      <li class="scard sc3" style="--i:2"><i class="scard-dim"></i>
+        <div class="scard-body"><span class="scard-n">03</span><h3>Уборка</h3><p>Команда приезжает в согласованное время со своими средствами и техникой.</p></div>
+        <figure class="scard-img"><img src="img/gloves.webp" alt="" loading="lazy" decoding="async"></figure></li>
+      <li class="scard sc4" style="--i:3"><i class="scard-dim"></i>
+        <div class="scard-body"><span class="scard-n">04</span><h3>Проверка</h3><p>Вы принимаете работу вместе с бригадиром. Если что-то упущено — исправим бесплатно.</p></div>
+        <figure class="scard-img"><img src="img/ba-kitchen.webp" alt="" loading="lazy" decoding="async"></figure></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ CALCULATOR ============ -->
+<section class="sec calc-sec" id="calc">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker reveal">06 — Стоимость</span>
+      <h2 class="h2 reveal">Рассчитайте уборку</h2>
+      <p class="sub reveal">Ориентировочная цена за минуту. Точную сумму подтвердим после звонка.</p>
+    </div>
+    <form class="calc reveal" id="calcForm" onsubmit="return false">
+      <div class="calc-left">
+        <fieldset>
+          <legend>Тип помещения</legend>
+          <div class="seg" data-name="place">
+            <label><input type="radio" name="place" value="flat" checked><span><svg><use href="#i-home"/></svg>Квартира</span></label>
+            <label><input type="radio" name="place" value="house"><span><svg><use href="#i-home"/></svg>Дом</span></label>
+            <label><input type="radio" name="place" value="office"><span><svg><use href="#i-building"/></svg>Офис</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Вид уборки</legend>
+          <div class="seg seg-wrap" data-name="kind">
+            <label><input type="radio" name="kind" value="support" checked><span>Поддерживающая</span></label>
+            <label><input type="radio" name="kind" value="general"><span>Генеральная</span></label>
+            <label><input type="radio" name="kind" value="repair"><span>После ремонта</span></label>
+            <label><input type="radio" name="kind" value="move"><span>Перед заселением</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Площадь: <output id="areaOut">60</output> м²</legend>
+          <input class="range" type="range" id="area" min="20" max="300" step="5" value="60" aria-label="Площадь, м²">
+          <div class="range-scale"><span>20</span><span>150</span><span>300 м²</span></div>
+        </fieldset>
+        <fieldset>
+          <legend>Дополнительно</legend>
+          <div class="extras">
+            <label><input type="checkbox" value="1500" data-name="Мойка окон"><span>Мойка окон<em>+1 500 ₽</em></span></label>
+            <label><input type="checkbox" value="900" data-name="Холодильник внутри"><span>Холодильник внутри<em>+900 ₽</em></span></label>
+            <label><input type="checkbox" value="900" data-name="Духовка внутри"><span>Духовка внутри<em>+900 ₽</em></span></label>
+            <label><input type="checkbox" value="1200" data-name="Балкон"><span>Балкон<em>+1 200 ₽</em></span></label>
+            <label><input type="checkbox" value="2500" data-name="Химчистка дивана"><span>Химчистка дивана<em>+2 500 ₽</em></span></label>
+            <label><input type="checkbox" value="700" data-name="Глажка"><span>Глажка, 1 час<em>+700 ₽</em></span></label>
+          </div>
+        </fieldset>
+      </div>
+      <aside class="calc-right">
+        <div class="calc-sum" id="calcSum">
+          <span class="calc-cap">Ориентировочно</span>
+          <div class="calc-price"><span id="price">0</span> ₽</div>
+          <ul class="calc-lines" id="calcLines"></ul>
+          <span class="calc-time"><svg><use href="#i-clock"/></svg><span>Примерно <b id="hours">3</b> ч работы</span></span>
+        </div>
+        <button class="btn btn-gold btn-lg btn-full magnet" id="calcOrder" type="button"><span>Заказать уборку</span><span class="ic"><svg><use href="#i-arrow"/></svg></span></button>
+        <p class="calc-note">Цены указаны для примера и будут уточнены.</p>
+      </aside>
+    </form>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="sec faq-sec" id="faq">
+  <div class="wrap faq-in">
+    <div class="sec-head">
+      <span class="kicker reveal">07 — Вопросы</span>
+      <h2 class="h2 reveal">Часто спрашивают</h2>
+      <p class="sub reveal">Не нашли ответ — напишите нам, ответим в течение 15 минут в рабочее время.</p>
+      <div class="faq-msg reveal">
+        <a class="msg msg-tg" href="https://t.me/" target="_blank" rel="noopener"><svg><use href="#i-tg"/></svg>Telegram</a>
+        <a class="msg msg-wa" href="https://wa.me/79000000000" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp</a>
+      </div>
+    </div>
+    <div class="faq">
+      <details class="reveal" open><summary>Нужно ли что-то готовить к приезду?<i><svg><use href="#i-plus"/></svg></i></summary><div><p>Нет. Мы приезжаем со своими средствами, инвентарём и техникой. От вас — доступ к воде и электричеству.</p></div></details>
+      <details class="reveal"><summary>Безопасны ли средства для детей и животных?<i><svg><use href="#i-plus"/></svg></i></summary><div><p>Подбираем средства под материалы и тип загрязнения. Если дома дети, животные или аллергики — скажите заранее, возьмём гипоаллергенную линейку.</p></div></details>
+      <details class="reveal"><summary>Работаете с юрлицами по договору?<i><svg><use href="#i-plus"/></svg></i></summary><div><p>Да. Для бизнеса составляем договор, смету и закрывающие документы. Для крупных объектов — выезд специалиста и коммерческое предложение.</p></div></details>
+      <details class="reveal"><summary>Можно убрать ночью или в выходные?<i><svg><use href="#i-plus"/></svg></i></summary><div><p>Да, график согласовываем с вами. Офисы, магазины и производства часто убираем вне рабочих часов, чтобы не мешать работе.</p></div></details>
+      <details class="reveal"><summary>Что если результат не понравится?<i><svg><use href="#i-plus"/></svg></i></summary><div><p>После уборки вы проверяете работу вместе с бригадиром. Если что-то упущено — исправим бесплатно.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="sec contact-sec" id="contact">
+  <div class="wrap contact-in">
+    <div class="contact-text">
+      <span class="kicker kicker-light reveal">08 — Заявка</span>
+      <h2 class="h2 reveal">Оставьте заявку —<br>перезвоним за 15 минут</h2>
+      <p class="sub reveal">Расскажем о стоимости, подберём время и ответим на вопросы.</p>
+      <div class="contact-list reveal">
+        <a href="tel:+79000000000"><svg><use href="#i-phone"/></svg><span><small>Телефон</small>+7 (900) 000-00-00</span></a>
+        <a href="https://t.me/" target="_blank" rel="noopener"><svg><use href="#i-tg"/></svg><span><small>Telegram</small>@bosclean</span></a>
+        <a href="https://wa.me/79000000000" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><span><small>WhatsApp</small>Написать в чат</span></a>
+        <div><svg><use href="#i-clock"/></svg><span><small>Работаем</small>Ежедневно 8:00–22:00</span></div>
+      </div>
+    </div>
+
+    <form class="lead-form reveal" id="leadForm" novalidate>
+      <div class="lf-body">
+        <label class="fld"><input name="name" autocomplete="name" placeholder=" " required><span>Ваше имя</span></label>
+        <label class="fld"><input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder=" " required><span>Телефон</span></label>
+        <label class="fld fld-select"><select name="service" id="serviceSelect">
+          <option>Консультация</option>
+          <optgroup label="Квартиры и дома"><option>Регулярная уборка</option><option>Генеральная уборка</option><option>Поддерживающая уборка</option><option>Уборка после ремонта</option><option>Уборка перед заселением</option></optgroup>
+          <optgroup label="Коммерческий клининг"><option>Уборка офиса</option><option>Уборка бизнес-центра</option><option>Уборка магазина</option><option>Уборка ресторана или кафе</option><option>Уборка салона красоты</option><option>Уборка складского помещения</option></optgroup>
+          <optgroup label="Специализированная"><option>Уборка после строительства</option><option>Уборка после смерти</option><option>Уборка после пожара</option><option>Уборка после мероприятия</option><option>Глубокая очистка кухни</option><option>Глубокая очистка санузлов</option></optgroup>
+          <optgroup label="Крупные объекты"><option>Крупный объект: коммерческое предложение</option></optgroup>
+        </select><span>Услуга</span></label>
+        <label class="fld"><textarea name="msg" rows="2" placeholder=" "></textarea><span>Комментарий (необязательно)</span></label>
+        <div class="lf-calc" id="lfCalc" hidden></div>
+        <label class="agree"><input type="checkbox" checked required><span>Согласен на обработку персональных данных</span></label>
+        <button class="btn btn-gold btn-lg btn-full" type="submit"><span>Отправить заявку</span><span class="ic"><svg><use href="#i-arrow"/></svg></span></button>
+      </div>
+      <div class="lf-done" aria-live="polite">
+        <span class="done-ic"><svg><use href="#i-check"/></svg></span>
+        <h3>Заявка принята!</h3>
+        <p>Перезвоним в течение 15 минут в рабочее время.</p>
+        <button class="btn btn-ghost-light btn-sm" type="button" id="lfAgain">Отправить ещё одну</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="logo logo-light" href="#hero"><span class="logo-mark"><svg><use href="#i-sparkle"/></svg></span><span class="logo-txt"><b>БОС</b>клининг</span></a>
+    <nav><a href="#services">Услуги</a><a href="#business">Бизнесу</a><a href="#calc">Цены</a><a href="#contact">Контакты</a></nav>
+    <p>© 2026 БОСклининг. Данные на странице — демонстрационные.</p>
+    <div class="foot-mark" aria-hidden="true">БОСклининг</div>
+  </div>
+</footer>
+
+<div class="dock" aria-label="Быстрая связь">
+  <a href="tel:+79000000000" class="dock-call"><svg><use href="#i-phone"/></svg>Позвонить</a>
+  <a href="https://wa.me/79000000000" target="_blank" rel="noopener" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg></a>
+  <a href="https://t.me/" target="_blank" rel="noopener" aria-label="Telegram"><svg><use href="#i-tg"/></svg></a>
+  <a href="#calc" class="dock-calc" aria-label="Расчёт стоимости">Цена</a>
+</div>
+
+<div class="toast" role="status" aria-live="polite"></div>
+
+<script src="vendor/lenis.min.js"></script>
+<script src="vendor/motion.js"></script>
+<script src="js/app.js"></script>
+<script src="js/fx.js"></script>
+</body>
+</html>
