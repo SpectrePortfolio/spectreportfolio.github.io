@@ -24,6 +24,9 @@
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
+/* повёрнутая бегущая строка торчала за края на 4px — на iPhone страница начинала ездить вбок
+   и залипала в галерее. clip (не hidden) не делает main прокручиваемым, sticky внутри работает */
+main, .foot { overflow-x: clip; }
 body {
   margin: 0; background: var(--white); color: var(--ink);
   font: 500 17px/1.55 "Manrope", system-ui, sans-serif;
