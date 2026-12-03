@@ -11,6 +11,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+<script>/* ?hero=ba — запасной вариант первого экрана на телефоне: шторка «до / после» */
+  document.documentElement.classList.add('hv', new URLSearchParams(location.search).get('hero') === 'ba' ? 'hv-ba' : 'hv-wipe');</script>
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="vendor/lenis.css">
 <link rel="stylesheet" href="css/fx.css">
@@ -18,9 +20,9 @@
 </head>
 <body>
 <div class="curtain" aria-hidden="true">
-  <div class="blinds"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  <div class="curtain-logo"><span class="logo-mark"><svg><use href="#i-sparkle"/></svg></span><span class="curtain-word"><b>БОС</b>клининг</span></div>
+  <canvas></canvas><canvas></canvas>
 </div>
+<script src="js/intro.js"></script>
 <div class="cursor" aria-hidden="true"><span></span></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -119,6 +121,14 @@
         <canvas class="fog" aria-hidden="true"></canvas>
         <div class="glass-hint"><span class="hand"></span>Проведите по стеклу</div>
         <div class="glass-done"><svg><use href="#i-check"/></svg>Вот так мы и работаем</div>
+        <i class="squeegee" aria-hidden="true"></i>
+      </div>
+      <div class="hba" id="hba" aria-hidden="true">
+        <img class="hba-after" src="img/ba-kitchen.webp" alt="" loading="lazy" decoding="async">
+        <div class="hba-before"><img src="img/ba-kitchen.webp" alt="" loading="lazy" decoding="async"><span class="grime"></span></div>
+        <span class="hba-tag t1">До</span><span class="hba-tag t2">После</span>
+        <i class="hba-line"><b></b></i>
+        <span class="hba-hint">Потяните шторку</span>
       </div>
       <div class="float-card fc1"><b data-count="1200" data-suffix="+">0</b><span>уборок<br>выполнено</span></div>
       <div class="float-card fc2"><span class="stars">★★★★★</span><span>оценка клиентов</span></div>

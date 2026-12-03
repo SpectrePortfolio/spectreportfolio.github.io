@@ -74,20 +74,12 @@
     walk(line);
   });
   chars.forEach(c => { c.style.display = 'inline-block'; c.style.transform = 'translateY(115%) rotate(8deg)'; });
-  const heroBits = $$('.hero .eyebrow, .hero .lead, .hero-cta, .chips, .hero-card');
+  const heroBits = $$('.hero .eyebrow, .hero .lead, .hero-cta, .chips');
+  $('.hero-card').classList.remove('reveal');   // фото видно сразу, как только смыли пену
   heroBits.forEach(el => { el.classList.remove('reveal'); el.style.opacity = 0; });
 
-  /* ---------- занавес-жалюзи ---------- */
-  const curtain = $('.curtain'), blinds = $$('.blinds i', curtain), logo = $('.curtain-logo', curtain);
+  /* ---------- открытие: пену смывает js/intro.js, здесь — появление первого экрана за ракелью ---------- */
   scrollTo(0, 0);
-  const intro = async () => {
-    await animate(logo, { opacity: [0, 1], transform: ['scale(.85)', 'scale(1)'], filter: ['blur(10px)', 'blur(0px)'] }, { duration: 0.6, ease }).finished;
-    animate($('.logo-mark', logo), { transform: ['rotate(0deg)', 'rotate(180deg)'] }, { duration: 0.9, ease });
-    await new Promise(r => setTimeout(r, 380));
-    animate(logo, { opacity: 0, transform: 'translateY(-20px)' }, { duration: 0.35 });
-    await animate(blinds, { transform: ['scaleY(1)', 'scaleY(0)'] }, { duration: 0.8, delay: stagger(0.06, { from: 'center' }), ease: [0.76, 0, 0.24, 1] }).finished;
-    curtain.remove();
-  };
   const heroIn = () => {
     animate(chars, { transform: ['translateY(115%) rotate(8deg)', 'translateY(0%) rotate(0deg)'] },
       { type: 'spring', stiffness: 260, damping: 22, delay: stagger(0.022) })
@@ -96,8 +88,8 @@
     if (lenis) lenis.start();
     go();
   };
-  setTimeout(heroIn, 1250);
-  intro();
+  const opened = window.bsIntro || Promise.resolve();
+  opened.then(() => setTimeout(heroIn, 250));
 
   /* ---------- курсор-пузырь: одна пружина, цикл живёт только пока пузырь движется ---------- */
   if (fine) {
@@ -130,7 +122,8 @@
   /* ---------- первый экран ---------- */
   const hero = $('#hero');
   const chips = $$('.chip-photo');
-  chips.forEach((c, i) => animate(c, { opacity: [0, 1], transform: ['scale(.6)', 'scale(1)'] }, { type: 'spring', stiffness: 200, damping: 16, delay: 1.9 + i * 0.15 }));
+  chips.forEach(c => { c.style.opacity = 0; });
+  opened.then(() => chips.forEach((c, i) => animate(c, { opacity: [0, 1], transform: ['scale(.6)', 'scale(1)'] }, { type: 'spring', stiffness: 200, damping: 16, delay: 1.3 + i * 0.15 })));
   // уходя вверх, текст и фото разъезжаются с разной скоростью (на видеокарте)
   const heroOff = { target: hero, offset: ['start start', 'end start'] };
   scroll(animate('.hero-text', { transform: ['translateY(0px)', 'translateY(140px)'], opacity: [1, 0.15] }, lin), heroOff);

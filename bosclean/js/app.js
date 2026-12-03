@@ -148,25 +148,41 @@
   });
   const up = () => { last = null; }; fog.addEventListener('pointerup', up); fog.addEventListener('pointercancel', up);
   fog.addEventListener('pointerleave', () => { last = null; });
-  // демонстрационный взмах швабры
+  // демонстрационный взмах: по стеклу проходит ракель и оставляет чистые полосы
+  const sq = $('.squeegee', glass);
   function demo() {
     if (reduce) return;
-    const pts = [[.12, .3], [.88, .38], [.15, .55], [.82, .66]]; let t0 = null;
+    const pts = [[-.08, .26], [1.08, .3], [1.08, .5], [-.08, .52], [-.08, .72], [1.08, .76]]; let t0 = null, dir = 1;
+    const bh = brush() * 1.9 / dpr;
+    sq.style.height = bh + 'px'; sq.style.marginTop = -bh / 2 + 'px';
     const run = t => {
-      if (wiped || glass.classList.contains('wiping') && t0 === null) return;
-      t0 ??= t; const k = Math.min((t - t0) / 1500, 1), seg = k * (pts.length - 1), i = Math.min(Math.floor(seg), pts.length - 2), f = seg - i;
+      if (wiped || glass.classList.contains('wiping')) { sq.classList.remove('on'); return; }
+      t0 ??= t; const k = Math.min((t - t0) / 2600, 1);
+      const e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;   // плавно разгоняется и тормозит
+      const seg = e * (pts.length - 1), i = Math.min(Math.floor(seg), pts.length - 2), f = seg - i;
       const x = (pts[i][0] + (pts[i + 1][0] - pts[i][0]) * f) * W, y = (pts[i][1] + (pts[i + 1][1] - pts[i][1]) * f) * H;
-      wipe(x, y, run.px ?? x, run.py ?? y, brush() * .8); run.px = x; run.py = y;
-      if (k < 1) requestAnimationFrame(run);
+      if (run.px != null && Math.abs(x - run.px) > .5) dir = x > run.px ? 1 : -1;
+      wipe(x, y, run.px ?? x, run.py ?? y, brush() * .95); run.px = x; run.py = y;
+      sq.style.transform = `translate(${x / dpr - 9}px, ${y / dpr}px) rotate(${dir > 0 ? 180 - 8 : 8}deg)`;
+      sq.classList.add('on');
+      if (k < 1) requestAnimationFrame(run); else sq.classList.remove('on');
     };
     requestAnimationFrame(run);
   }
   paintFog();
-  onGo(() => setTimeout(demo, 900));
-  let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (!wiped) paintFog(); }, 200); });
+  // открылись через пену — фото за ней уже чистое; запотеет, когда вернутся к первому экрану
+  if (document.documentElement.classList.contains('intro')) { ctx.clearRect(0, 0, W, H); onGo(finish); }
+  else onGo(() => setTimeout(demo, 900));
+  // на iPhone resize приходит при каждом показе/скрытии панели Safari — перерисовываем, только если стекло правда поменяло размер
+  let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => {
+    const r = glass.getBoundingClientRect();
+    if (!wiped && (Math.abs(r.width * dpr - W) > 2 || Math.abs(r.height * dpr - H) > 2)) paintFog();
+  }, 200); });
   // уехало с экрана — снова запотело
   new IntersectionObserver(([e]) => {
     if (!e.isIntersecting && wiped) { wiped = false; glass.classList.remove('cleaned'); paintFog(); }
+    // вернулись и не трогают — через пару секунд протираем сами
+    else if (e.isIntersecting && !wiped && !document.documentElement.classList.contains('intro') && !reduce) setTimeout(() => { if (!wiped && !glass.classList.contains('wiping')) autoClean(); }, 2500);
   }).observe(glass);
   // если не трогали 9 с — дочищаем сами
   onGo(() => setTimeout(() => { if (!glass.classList.contains('wiping') && !wiped && !reduce) autoClean(); }, 7000));
@@ -175,6 +191,33 @@
       for (let x = 0; x <= W; x += brush() * .9) wipe(x, y, x, y - brush() * .5, brush());
       y += H / 14; if (y < H + brush()) requestAnimationFrame(run); else finish();
     }; run();
+  }
+
+  /* ---------- первый экран «до / после» (?hero=ba): шторка ходит сама, пока её не потянут ---------- */
+  const hba = $('#hba');
+  if (hba && document.documentElement.classList.contains('hv-ba')) {
+    let x = 50, drag = false, idleT = 0, auto = !reduce, t0 = 0, from = 50, raf = 0, visible = true;
+    const set = v => { x = Math.max(0, Math.min(100, v)); hba.style.setProperty('--x', x.toFixed(2) + '%'); };
+    const at = e => { const r = hba.getBoundingClientRect(); return (e.clientX - r.left) / r.width * 100; };
+    // плавное качание 20 % ↔ 80 %; после касания продолжаем с того места, где отпустили
+    const loop = t => {
+      raf = 0;
+      if (!auto || !visible || hba.offsetParent === null) return;
+      if (!t0) { t0 = t; from = x; }
+      const ph = Math.asin(Math.max(-1, Math.min(1, (from - 50) / 30)));
+      set(50 + 30 * Math.sin(ph + (t - t0) / 1300));
+      raf = requestAnimationFrame(loop);
+    };
+    const start = () => { if (!raf && auto) { t0 = 0; raf = requestAnimationFrame(loop); } };
+    hba.addEventListener('pointerdown', e => {
+      drag = true; auto = false; clearTimeout(idleT); hba.classList.add('touched');
+      hba.setPointerCapture(e.pointerId);   // линию не прыгаем к пальцу: человек мог просто начать листать вниз
+    });
+    hba.addEventListener('pointermove', e => { if (drag) set(at(e)); });
+    const release = () => { if (!drag) return; drag = false; if (!reduce) idleT = setTimeout(() => { auto = true; start(); }, 4000); };
+    hba.addEventListener('pointerup', release); hba.addEventListener('pointercancel', release);
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) start(); }).observe(hba);
+    onGo(start);
   }
 
   /* ---------- вкладки услуг ---------- */
